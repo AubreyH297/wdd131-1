@@ -71,20 +71,72 @@
 			<h3>Pseudocode for your project</h3>
 
 			<p>
-				Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
-				tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim
-				veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea
-				commodo consequat. Duis aute irure dolor in reprehenderit in voluptate
-				velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint
-				occaecat cupidatat non proident, sunt in culpa qui officia deserunt
-				mollit anim id est laborum.
+				askReactions = {
+					reward = (reward number)
+					ignore = (ignore number)
+					punish = (punish number)
+					total = (total number)
+				}
+			</p>
+
+			<p>
+				expectations = {
+					askReward = askReactions.reward / askReactions.total
+					askIgnore = askReactions.ignore / askReactions.total
+					askPunish = askReactions.punish / askReactions.total
+				}
+			</p>
+
+			<p>
+				if(total < 5) {
+					if(desperation > 3) {
+						askFish()
+					}
+				}
+				else {
+					if(expectations.askPunish < 0.1) {
+						if (desperation > 3) {
+							askFish()
+						}
+					}
+					else if(expectations.askPunish < 0.4) {
+						if (desperation > 5) {
+							askFish()
+						}
+					}
+					else if(expectations.askPunish < 0.75) {
+						if (desperation > 7) {
+							askFish()
+						}
+					}
+					else {
+						if (desperation > 9) {
+							askFish()
+						}
+					}
+				}
+			</p>
+
+			<p>
+				function askFish() {
+					cat.image = askFish.jpg;
+					wait 10 seconds
+					if reward or punish within 10 seconds:
+						add + 1 to reward or punish
+						expectations.ask(action) = askReactions.(action) / askReactions.total
+					else:
+						add + 1 to ignore
+						expectations.ask(ignore) = askReactions.(ignore) / askReactions.total
+					
+					add + 1 to total
+
+				}
 			</p>
 
 			<h3>Wireframes</h3>
-			<p>
-				Create wireframes for your project page(s). One for each page and list them
-				here. 
-			</p>
+			<img src="images/main-wireframe.png" width="500px">
+			<br>
+			<img src="images/game-wireframe.png" width="500px">
 
 			<h3>Landing page</h3>
 			<p>
