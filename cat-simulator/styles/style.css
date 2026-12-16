@@ -23,10 +23,9 @@ img {
 
 canvas {
     width: 95%;
-    border: solid 5px;
 }
 
-@media (min-width: 800px) {
+@media (min-width: 1000px) {
     body {
         width: 50%;
         margin: 0 auto;
@@ -41,9 +40,5 @@ canvas {
     
     #buttons {
         flex-direction: row;
-    }
-    
-    canvas {
-        width
     }
 }
