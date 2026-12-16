@@ -344,13 +344,13 @@ function decideAnAction(lowestPunish, highestPunish) {
 }
 
 // The cat steals a fish. (100% reward, never changes)
-let stealRunning = false
+let running = false
 function steal() {
-    if (stealRunning) return
-    stealRunning = true
+    if (running) return
+    running = true
 
     console.log("steal function reached")
-    
+
     function stealIfPunish() {
         clearTimeout(stealTimeout)
         punishButton.removeEventListener("click", stealIfPunish)
@@ -368,7 +368,7 @@ function steal() {
         cat.image.src = "images/cat-scold.png"
         cat.image.alt = "Startled cat"
 
-        setTimeout(stealReset, 1000)
+        setTimeout(reset, 1000)
     }
 
     function stealIfIgnore() {
@@ -384,7 +384,7 @@ function steal() {
         let results = evaluateConsistency("steal")
         evaluateChances("steal", results)
 
-        setTimeout(stealReset, 3000)
+        setTimeout(reset, 3000)
     }
 
     cat.image.src = "images/cat-steal.gif";
@@ -399,10 +399,9 @@ function steal() {
 }
 
 // The cat asks for a fish.
-let askRunning = false
 function ask() {
-    if (askRunning) return
-    askRunning = true
+    if (running) return
+    running = true
 
     console.log("ask function reached")
 
@@ -425,7 +424,7 @@ function ask() {
         let results = evaluateConsistency("ask")
         evaluateChances("ask", results)
 
-        setTimeout(askReset, 3000)
+        setTimeout(reset, 3000)
     }
     
     function askIfReward() {
@@ -445,7 +444,7 @@ function ask() {
 
         fishDrop = true
 
-        setTimeout(askReset, 3000)
+        setTimeout(reset, 3000)
 
         cat.hunger = 0
     }
@@ -464,7 +463,7 @@ function ask() {
         let results = evaluateConsistency("ask")
         evaluateChances("ask", results)
 
-        setTimeout(askReset, 3000)
+        setTimeout(reset, 3000)
     }
 
     cat.image.src = "images/cat-ask.gif";
@@ -566,7 +565,6 @@ function evaluateChances(action, results) {
         if (results.consistency) {
             evaluation[1].punish = (shortTermPunish + longTermPunish) / 2
             evaluation[1].reward = (shortTermReward + longTermReward) / 2
-
             console.log("Ask threat punish" + evaluation[1].punish)
             console.log("Ask threat reward" + evaluation[1].reward)
         }
@@ -574,23 +572,15 @@ function evaluateChances(action, results) {
         else {
             evaluation[1].punish = longTermPunish
             evaluation[1].reward = longTermReward
-
             console.log("Ask safe punish" + evaluation[1].punish)
             console.log("Ask safe reward" + evaluation[1].reward)
         }
     }
 }
 
-function stealReset() {
+function reset() {
     fishDrop = false
     cat.image.src = "images/cat-stand.png"
     cat.image.alt = "Cat standing"
-    stealRunning = false
-}
-
-function askReset() {
-    fishDrop = false
-    cat.image.src = "images/cat-stand.png"
-    cat.image.alt = "Cat standing"
-    askRunning = false
+    running = false
 }
