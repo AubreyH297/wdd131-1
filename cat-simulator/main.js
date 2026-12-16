@@ -91,7 +91,6 @@ function update() {
     // Increases the cat's hunger.
     if (cat.hunger < 15) {
         cat.hunger += 0.01;
-        console.log("hunger" + cat.hunger)
     };
 
     let lowestPunish = 0
@@ -106,17 +105,9 @@ function update() {
         highestPunish = evaluation[0]
     }
 
-    console.log("eval 0" + evaluation[0].punish)
-    console.log("eval 1" + evaluation[1].punish)
-    console.log("lowest punish" + lowestPunish.action)
-    console.log("highest punish" + highestPunish.action)
-
     let action = decideToAct(lowestPunish.punish, highestPunish.punish)
     if (action) {
         let decision = decideAnAction(lowestPunish, highestPunish)
-
-        console.log("decision" + decision)
-        console.log("action" + action)
 
         if (cat.hunger >= 15) {
             steal()
@@ -349,8 +340,6 @@ function steal() {
     if (running) return
     running = true
 
-    console.log("steal function reached")
-
     function stealIfPunish() {
         clearTimeout(stealTimeout)
         punishButton.removeEventListener("click", stealIfPunish)
@@ -402,8 +391,6 @@ function steal() {
 function ask() {
     if (running) return
     running = true
-
-    console.log("ask function reached")
 
     function askIfPunish() {
         clearTimeout(askTimeout)
@@ -540,12 +527,10 @@ function evaluateChances(action, results) {
         // Threat mode
         if (results.consistency) {
             evaluation[0].punish = (shortTermPunish + longTermPunish) / 2
-            console.log("Steal Threat" + evaluation[0].punish)
         }
         // Safe mode
         else {
             evaluation[0].punish = longTermPunish
-            console.log("Steal Safe" + evaluation[0].punish)
         }
     }
     else {
@@ -565,15 +550,11 @@ function evaluateChances(action, results) {
         if (results.consistency) {
             evaluation[1].punish = (shortTermPunish + longTermPunish) / 2
             evaluation[1].reward = (shortTermReward + longTermReward) / 2
-            console.log("Ask threat punish" + evaluation[1].punish)
-            console.log("Ask threat reward" + evaluation[1].reward)
         }
         // Safe mode.
         else {
             evaluation[1].punish = longTermPunish
             evaluation[1].reward = longTermReward
-            console.log("Ask safe punish" + evaluation[1].punish)
-            console.log("Ask safe reward" + evaluation[1].reward)
         }
     }
 }
