@@ -1,0 +1,49 @@
+body {
+    width: 95%;
+    display: flex;
+    flex-direction: column;
+}
+
+#canvas {
+    position: relative;
+}
+
+img {
+    position: absolute;
+    left: 218px;
+    top: 221px;
+    width: 55px;
+    height: 50px;
+}
+
+#buttons {
+    display: flex;
+    flex-direction: column;
+}
+
+canvas {
+    width: 95%;
+    border: solid 5px;
+}
+
+@media (min-width: 800px) {
+    body {
+        width: 50%;
+        margin: 0 auto;
+    }
+
+    img {
+        left: 425px;
+        top: 428px;
+        width: 110px;
+        height: 100px;
+    }
+    
+    #buttons {
+        flex-direction: row;
+    }
+    
+    canvas {
+        width
+    }
+}
